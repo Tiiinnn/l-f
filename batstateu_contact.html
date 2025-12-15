@@ -78,15 +78,112 @@
             align-items: center;
         }
 
+        .nav-links > li {
+            position: relative;
+        }
+
         .nav-links a {
             text-decoration: none;
             color: var(--text-light);
             font-weight: 500;
             transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
         }
 
         .nav-links a:hover {
             color: var(--primary);
+        }
+
+        .nav-links > li.active > a {
+            color: var(--primary);
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            min-width: 200px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-top: 0.5rem;
+        }
+
+        .dropdown.open .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.625rem 1.25rem;
+            color: var(--text);
+            transition: background 0.2s;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.7rem;
+            transition: transform 0.2s;
+        }
+
+        .dropdown.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9375rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
         }
 
         main {
@@ -334,19 +431,39 @@
 <body>
     <header>
         <nav>
-            <a href="index.html" class="logo">
+             <a href="batstateu_home.html" class="logo">
                 <div class="logo-icon">B</div>
                 <span>BatStateU Find & Connect</span>
             </a>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="browse_lost.html">Lost Items</a></li>
-                <li><a href="browse_found.html">Found Items</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="active"><a href="batstateu_home.html">Home</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle">
+                        Report Item
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="batstateu_report_lost.html">Report Lost</a></li>
+                        <li><a href="batstateu_report_found.html">Report Found</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle">
+                        Browse Item
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="batstateu_browse_lost.html">Lost Items</a></li>
+                        <li><a href="batstateu_browse_found.html">Found Items</a></li>
+                    </ul>
+                </li>
+                <li><a href="batstateu_about.html">About</a></li>
+                <li><a href="batstateu_contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
+
+
 
     <main>
         <div class="page-header">
@@ -465,10 +582,10 @@
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul class="footer-links">
-                    <li><a href="browse_lost.html">Lost Items</a></li>
-                    <li><a href="browse_found.html">Found Items</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="batstateu_browse_lost.html">Lost Items</a></li>
+                    <li><a href="batstateu_browse_found.html">Found Items</a></li>
+                    <li><a href="batstateu_about.html">About Us</a></li>
+                    <li><a href="batstateu_contact.html">Contact</a></li>
                 </ul>
             </div>
             
@@ -486,6 +603,33 @@
     </footer>
 
     <script>
+        // Dropdown toggle functionality
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = this.parentElement;
+                
+                // Close other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    if (d !== dropdown) {
+                        d.classList.remove('open');
+                    }
+                });
+                
+                // Toggle current dropdown
+                dropdown.classList.toggle('open');
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('open');
+                });
+            }
+        });
+        
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
             alert('Thank you for your message! We will get back to you soon.');

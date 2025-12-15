@@ -14,8 +14,6 @@
         :root {
             --primary: #dc2626;
             --primary-dark: #991b1b;
-            --secondary: #fef2f2;
-            --accent: #fee2e2;
             --success: #16a34a;
             --success-light: #dcfce7;
             --text: #1f2937;
@@ -80,15 +78,112 @@
             align-items: center;
         }
 
+        .nav-links > li {
+            position: relative;
+        }
+
         .nav-links a {
             text-decoration: none;
             color: var(--text-light);
             font-weight: 500;
             transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
         }
 
         .nav-links a:hover {
             color: var(--primary);
+        }
+
+        .nav-links > li.active > a {
+            color: var(--primary);
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-toggle {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.5rem 0;
+            min-width: 200px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-top: 0.5rem;
+        }
+
+        .dropdown.open .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu li {
+            list-style: none;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 0.625rem 1.25rem;
+            color: var(--text);
+            transition: background 0.2s;
+        }
+
+        .dropdown-menu a:hover {
+            background: var(--secondary);
+            color: var(--primary);
+        }
+
+        .dropdown-arrow {
+            font-size: 0.7rem;
+            transition: transform 0.2s;
+        }
+
+        .dropdown.open .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+
+        .btn {
+            padding: 0.625rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9375rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
         }
 
         main {
@@ -206,6 +301,17 @@
             background: var(--success-light);
         }
 
+        .items-count {
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .items-count span {
+            font-weight: 600;
+            color: var(--text);
+        }
+
         .items-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -250,6 +356,7 @@
             justify-content: center;
             color: var(--success);
             flex-shrink: 0;
+            font-size: 1.5rem;
         }
 
         .item-title-group h3 {
@@ -304,6 +411,35 @@
         .item-detail svg {
             color: var(--text-light);
             flex-shrink: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 1.5rem;
+        }
+
+        .empty-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--success-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--success);
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .empty-state p {
+            color: var(--text-light);
+            font-size: 1rem;
         }
 
         footer {
@@ -383,19 +519,39 @@
 <body>
     <header>
         <nav>
-            <a href="index.html" class="logo">
+            <a href="batstateu_home.html" class="logo">
                 <div class="logo-icon">B</div>
                 <span>BatStateU Find & Connect</span>
             </a>
             <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="browse_lost.html">Lost Items</a></li>
-                <li><a href="browse_found.html">Found Items</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li class="active"><a href="batstateu_home.html">Home</a></li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle">
+                        Report Item
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="batstateu_report_lost.html">Report Lost</a></li>
+                        <li><a href="batstateu_report_found.html">Report Found</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a class="dropdown-toggle">
+                        Browse Item
+                        <span class="dropdown-arrow">▼</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a href="batstateu_browse_lost.html">Lost Items</a></li>
+                        <li><a href="batstateu_browse_found.html">Found Items</a></li>
+                    </ul>
+                </li>
+                <li><a href="batstateu_about.html">About</a></li>
+                <li><a href="batstateu_contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
+
+
 
     <main>
         <div class="page-header">
@@ -429,15 +585,6 @@
                 </div>
 
                 <div class="filter-group">
-                    <label class="filter-label">Status</label>
-                    <select id="statusFilter" class="form-select">
-                        <option value="">All Status</option>
-                        <option value="available">Available</option>
-                        <option value="claimed">Claimed</option>
-                    </select>
-                </div>
-
-                <div class="filter-group">
                     <label class="filter-label">Date Range</label>
                     <select id="dateFilter" class="form-select">
                         <option value="">All Dates</option>
@@ -451,132 +598,9 @@
             <button class="btn" onclick="clearFilters()">Clear All Filters</button>
         </div>
 
-        <div id="itemsContainer">
-            <div class="items-grid">
-                <!-- Sample Items -->
-                <div class="item-card">
-                    <div class="item-header">
-                        <div class="item-info">
-                            <div class="item-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-                                    <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-                                    <line x1="12" y1="22.08" x2="12" y2="12"/>
-                                </svg>
-                            </div>
-                            <div class="item-title-group">
-                                <h3>Red Umbrella</h3>
-                                <span class="item-category">Others</span>
-                            </div>
-                        </div>
-                        <span class="badge badge-available">Available</span>
-                    </div>
-                    <div class="item-body">
-                        <p class="item-description">Red foldable umbrella with wooden handle. Found near the entrance.</p>
-                        <div class="item-details">
-                            <div class="item-detail">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                    <circle cx="12" cy="10" r="3"/>
-                                </svg>
-                                <span>Main Building Entrance</span>
-                            </div>
-                            <div class="item-detail">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                    <line x1="16" y1="2" x2="16" y2="6"/>
-                                    <line x1="8" y1="2" x2="8" y2="6"/>
-                                    <line x1="3" y1="10" x2="21" y2="10"/>
-                                </svg>
-                                <span>December 11, 2024</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+        <div class="items-count" id="itemsCount"></div>
 
-                <div class="item-card">
-                    <div class="item-header">
-                        <div class="item-info">
-                            <div class="item-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="11" cy="4" r="2"/>
-                                    <circle cx="18" cy="8" r="2"/>
-                                    <circle cx="20" cy="16" r="2"/>
-                                    <circle cx="9" cy="20" r="2"/>
-                                    <circle cx="3" cy="12" r="2"/>
-                                    <line x1="10.12" y1="5.27" x2="16.57" y2="7.08"/>
-                                </svg>
-                            </div>
-                            <div class="item-title-group">
-                                <h3>Silver Keychain</h3>
-                                <span class="item-category">Keys</span>
-                            </div>
-                        </div>
-                        <span class="badge badge-available">Available</span>
-                    </div>
-                    <div class="item-body">
-                        <p class="item-description">Silver keychain with 3 keys and a small photo frame charm.</p>
-                        <div class="item-details">
-                            <div class="item-detail">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                    <circle cx="12" cy="10" r="3"/>
-                                </svg>
-                                <span>Room 201</span>
-                            </div>
-                            <div class="item-detail">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                    <line x1="16" y1="2" x2="16" y2="6"/>
-                                    <line x1="8" y1="2" x2="8" y2="6"/>
-                                    <line x1="3" y1="10" x2="21" y2="10"/>
-                                </svg>
-                                <span>December 10, 2024</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="item-card">
-                    <div class="item-header">
-                        <div class="item-info">
-                            <div class="item-icon">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-                                </svg>
-                            </div>
-                            <div class="item-title-group">
-                                <h3>Calculus Textbook</h3>
-                                <span class="item-category">Books/Notebooks</span>
-                            </div>
-                        </div>
-                        <span class="badge badge-available">Available</span>
-                    </div>
-                    <div class="item-body">
-                        <p class="item-description">Calculus textbook with name written inside. Blue cover, slightly worn.</p>
-                        <div class="item-details">
-                            <div class="item-detail">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                                    <circle cx="12" cy="10" r="3"/>
-                                </svg>
-                                <span>Library Study Area</span>
-                            </div>
-                            <div class="item-detail">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-                                    <line x1="16" y1="2" x2="16" y2="6"/>
-                                    <line x1="8" y1="2" x2="8" y2="6"/>
-                                    <line x1="3" y1="10" x2="21" y2="10"/>
-                                </svg>
-                                <span>December 12, 2024</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div id="itemsContainer"></div>
     </main>
 
     <footer>
@@ -589,10 +613,10 @@
             <div class="footer-section">
                 <h3>Quick Links</h3>
                 <ul class="footer-links">
-                    <li><a href="browse_lost.html">Lost Items</a></li>
-                    <li><a href="browse_found.html">Found Items</a></li>
-                    <li><a href="about.html">About Us</a></li>
-                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="batstateu_browse_lost.html">Lost Items</a></li>
+                    <li><a href="batstateu_browse_found.html">Found Items</a></li>
+                    <li><a href="batstateu_about.html">About Us</a></li>
+                    <li><a href="batstateu_contact.html">Contact</a></li>
                 </ul>
             </div>
             
@@ -610,12 +634,192 @@
     </footer>
 
     <script>
+        // Dropdown toggle functionality
+        document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                const dropdown = this.parentElement;
+                
+                // Close other dropdowns
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    if (d !== dropdown) {
+                        d.classList.remove('open');
+                    }
+                });
+                
+                // Toggle current dropdown
+                dropdown.classList.toggle('open');
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.dropdown')) {
+                document.querySelectorAll('.dropdown').forEach(d => {
+                    d.classList.remove('open');
+                });
+            }
+        });
+
+
+        let allItems = [];
+
+        function getCategoryIcon(category) {
+            const icons = {
+                'Electronics': '📱',
+                'Documents/IDs': '🆔',
+                'Bags/Wallets': '💼',
+                'Clothing': '👕',
+                'Keys': '🔑',
+                'Books/Notebooks': '📚',
+                'Accessories': '⌚',
+                'Others': '📦'
+            };
+            return icons[category] || '📦';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+
+        function renderItems(items) {
+            const container = document.getElementById('itemsContainer');
+            const countElement = document.getElementById('itemsCount');
+            
+            if (items.length === 0) {
+                countElement.textContent = '';
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                            </svg>
+                        </div>
+                        <h3>No items found</h3>
+                        <p>Try adjusting your filters or search terms</p>
+                    </div>
+                `;
+                return;
+            }
+
+            countElement.innerHTML = `Found <span>${items.length}</span> ${items.length === 1 ? 'item' : 'items'}`;
+            
+            const itemsHTML = items.map(item => `
+                <div class="item-card">
+                    <div class="item-header">
+                        <div class="item-info">
+                            <div class="item-icon">
+                                ${getCategoryIcon(item.category)}
+                            </div>
+                            <div class="item-title-group">
+                                <h3>${item.category}${item.brand ? ' - ' + item.brand : ''}</h3>
+                                <span class="item-category">${item.category}</span>
+                            </div>
+                        </div>
+                        <span class="badge badge-available">Available</span>
+                    </div>
+                    <div class="item-body">
+                        <p class="item-description">${item.description}</p>
+                        <div class="item-details">
+                            ${item.color ? `
+                            <div class="item-detail">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                                <span>Color: ${item.color}</span>
+                            </div>
+                            ` : ''}
+                            <div class="item-detail">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <span>${item.location}</span>
+                            </div>
+                            <div class="item-detail">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="16" y1="2" x2="16" y2="6"/>
+                                    <line x1="8" y1="2" x2="8" y2="6"/>
+                                    <line x1="3" y1="10" x2="21" y2="10"/>
+                                </svg>
+                                <span>${formatDate(item.date)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            container.innerHTML = `<div class="items-grid">${itemsHTML}</div>`;
+        }
+
+        function filterItems() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const dateFilter = document.getElementById('dateFilter').value;
+            
+            let filtered = [...allItems];
+            
+            // Apply search
+            if (searchTerm) {
+                filtered = filtered.filter(item =>
+                    item.description.toLowerCase().includes(searchTerm) ||
+                    (item.brand && item.brand.toLowerCase().includes(searchTerm)) ||
+                    (item.color && item.color.toLowerCase().includes(searchTerm)) ||
+                    item.location.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            // Apply category filter
+            if (categoryFilter) {
+                filtered = filtered.filter(item => item.category === categoryFilter);
+            }
+            
+            // Apply date filter
+            if (dateFilter) {
+                const now = new Date();
+                filtered = filtered.filter(item => {
+                    const itemDate = new Date(item.date);
+                    const diffTime = now - itemDate;
+                    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+                    
+                    switch(dateFilter) {
+                        case 'today':
+                            return diffDays < 1;
+                        case 'week':
+                            return diffDays <= 7;
+                        case 'month':
+                            return diffDays <= 30;
+                        default:
+                            return true;
+                    }
+                });
+            }
+            
+            renderItems(filtered);
+        }
+
         function clearFilters() {
             document.getElementById('searchInput').value = '';
             document.getElementById('categoryFilter').value = '';
-            document.getElementById('statusFilter').value = '';
             document.getElementById('dateFilter').value = '';
+            filterItems();
         }
+
+        // Load items
+        function loadItems() {
+            allItems = JSON.parse(localStorage.getItem('foundItems') || '[]');
+            filterItems();
+        }
+
+        // Event listeners
+        document.getElementById('searchInput').addEventListener('input', filterItems);
+        document.getElementById('categoryFilter').addEventListener('change', filterItems);
+        document.getElementById('dateFilter').addEventListener('change', filterItems);
+
+        // Load on page load
+        loadItems();
     </script>
 </body>
 </html>
